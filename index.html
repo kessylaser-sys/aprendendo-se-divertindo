@@ -123,5 +123,69 @@ function placePuzzle(slotIndex){if(puzzleSelected===null||puzzlePlaced.has(slotI
 let audioCtx=null;function stopMusic(){if('speechSynthesis'in window)speechSynthesis.cancel();if(audioCtx){try{audioCtx.close()}catch(e){}audioCtx=null}const status=document.getElementById('musicStatus');if(status)status.textContent='Som parado. Escolha outra atividade quando quiser.'}
 function say(text){if(!('speechSynthesis'in window))return;const u=new SpeechSynthesisUtterance(text);u.lang='pt-BR';u.rate=.82;u.pitch=1.35;u.volume=1;speechSynthesis.speak(u)}
 function sing(kind){stopMusic();const status=document.getElementById('musicStatus');const songs={alphabet:['Vamos cantar o alfabeto!','A, B, C, D, E, F, G.','H, I, J, K, L, M, N, O, P.','Q, R, S, T, U, V.','W, X, Y e Z!','Muito bem! Você aprendeu!'],numbers:['Um, dois, três, vamos contar!','Quatro, cinco, seis, sem parar!','Sete, oito, nove e dez!','Conte comigo outra vez!'],animals:['A vaquinha faz muuu!','O cachorro faz au au!','O gatinho faz miau!','O pintinho faz piu piu!','Que sons divertidos!'],colors:['Vermelho é a cor do coração!','Azul é a cor do céu!','Amarelo brilha como o sol!','Círculo, quadrado e triângulo!','Aprender é muito legal!'],hello:['Olá, olá, que bom te encontrar!','Vamos brincar e também estudar!','Bata palmas, uma, duas, três!','Que alegria aprender de uma vez!']};const lines=songs[kind];status.textContent='🎶 Tocando: '+({alphabet:'Música do alfabeto',numbers:'Música dos números',animals:'Sons dos animais',colors:'Cores e formas',hello:'Canção do olá'}[kind]);if(!('speechSynthesis'in window)){status.textContent='Este navegador não oferece voz. Tente abrir no Chrome.';return}let i=0;function next(){if(i>=lines.length){status.textContent='👏 Muito bem! Escolha outra música.';return}const u=new SpeechSynthesisUtterance(lines[i++]);u.lang='pt-BR';u.rate=.82;u.pitch=1.4;u.onend=next;u.onerror=()=>{status.textContent='Não foi possível reproduzir a voz neste aparelho.'};speechSynthesis.speak(u)}next()}
+// Jogo de colorir: desenhos SVG são criados diretamente no aplicativo (não dependem de imagens externas).
+const paintAnimals = [
+ {id:'cat',name:'Gatinho',emoji:'🐱',parts:[
+  '<path class="paintable" d="M95 155 L105 55 L180 112 Q220 90 260 112 L335 55 L345 155 Q380 215 350 300 Q320 365 220 365 Q120 365 90 300 Q60 215 95 155Z"/>',
+  '<ellipse class="paintable" cx="220" cy="275" rx="92" ry="68"/>',
+  '<ellipse class="paintable" cx="170" cy="205" rx="15" ry="22"/><ellipse class="paintable" cx="270" cy="205" rx="15" ry="22"/>',
+  '<path class="paintable" d="M205 245 Q220 260 235 245 Q220 275 205 245Z"/>',
+  '<path class="paintable" d="M125 260 Q75 245 55 270 M125 280 Q75 285 55 305 M315 260 Q365 245 385 270 M315 280 Q365 285 385 305" fill="none"/>'
+ ]},
+ {id:'dog',name:'Cachorrinho',emoji:'🐶',parts:[
+  '<path class="paintable" d="M115 135 Q55 100 65 235 Q70 315 145 285 L295 285 Q370 315 375 235 Q385 100 325 135 Q290 85 220 90 Q150 85 115 135Z"/>',
+  '<ellipse class="paintable" cx="220" cy="285" rx="105" ry="62"/>',
+  '<ellipse class="paintable" cx="170" cy="205" rx="14" ry="20"/><ellipse class="paintable" cx="270" cy="205" rx="14" ry="20"/>',
+  '<ellipse class="paintable" cx="220" cy="250" rx="38" ry="27"/><ellipse class="paintable" cx="220" cy="240" rx="13" ry="10"/>'
+ ]},
+ {id:'fish',name:'Peixinho',emoji:'🐠',parts:[
+  '<path class="paintable" d="M105 220 Q165 105 290 160 Q330 180 350 220 Q330 260 290 280 Q165 335 105 220Z"/>',
+  '<path class="paintable" d="M110 220 L35 150 L35 290Z"/>',
+  '<path class="paintable" d="M205 155 Q235 95 270 145Z"/><path class="paintable" d="M205 285 Q235 345 270 295Z"/>',
+  '<circle class="paintable" cx="285" cy="205" r="10"/>'
+ ]},
+ {id:'butterfly',name:'Borboleta',emoji:'🦋',parts:[
+  '<path class="paintable" d="M205 210 Q110 55 55 125 Q15 220 190 250 Q70 315 115 365 Q175 375 215 265Z"/>',
+  '<path class="paintable" d="M235 210 Q330 55 385 125 Q425 220 250 250 Q370 315 325 365 Q265 375 225 265Z"/>',
+  '<ellipse class="paintable" cx="220" cy="245" rx="19" ry="90"/>',
+  '<path class="paintable" d="M210 160 Q165 90 145 105 M230 160 Q275 90 295 105" fill="none"/>'
+ ]},
+ {id:'turtle',name:'Tartaruga',emoji:'🐢',parts:[
+  '<ellipse class="paintable" cx="220" cy="235" rx="120" ry="90"/>',
+  '<circle class="paintable" cx="355" cy="225" r="43"/>',
+  '<ellipse class="paintable" cx="135" cy="145" rx="35" ry="25"/><ellipse class="paintable" cx="135" cy="315" rx="35" ry="25"/><ellipse class="paintable" cx="275" cy="145" rx="35" ry="25"/><ellipse class="paintable" cx="275" cy="315" rx="35" ry="25"/>',
+  '<path class="paintable" d="M145 220 Q220 125 295 220 Q220 320 145 220Z"/>',
+  '<circle class="paintable" cx="370" cy="212" r="7"/>'
+ ]},
+ {id:'bunny',name:'Coelhinho',emoji:'🐰',parts:[
+  '<path class="paintable" d="M145 160 Q95 15 145 25 Q195 30 190 160Z"/>',
+  '<path class="paintable" d="M250 160 Q245 30 295 25 Q345 15 295 160Z"/>',
+  '<ellipse class="paintable" cx="220" cy="225" rx="115" ry="105"/>',
+  '<ellipse class="paintable" cx="170" cy="215" rx="13" ry="19"/><ellipse class="paintable" cx="270" cy="215" rx="13" ry="19"/>',
+  '<path class="paintable" d="M205 260 Q220 245 235 260 Q220 280 205 260Z"/>'
+ ]}
+];
+let selectedAnimal=0, selectedPaint='#ff8fab', paintTool='brush', paintHistory=[], selectedSticker=null;
+const paintColors=['#ff6b6b','#ff9f43','#ffd93d','#6bcb77','#4d96ff','#9b5de5','#f15bb5','#00c2a8','#a3d977','#8d6e63','#222222','#ffffff'];
+function initColoring(){
+ const picker=document.getElementById('animalPicker'), palette=document.getElementById('palette');
+ if(!picker||!palette)return;
+ picker.innerHTML=''; paintAnimals.forEach((a,i)=>{const b=document.createElement('button');b.className='animal-choice'+(i===0?' active':'');b.innerHTML=a.emoji+'<small>'+a.name+'</small>';b.type='button';b.onclick=()=>chooseAnimal(i);picker.appendChild(b)});
+ palette.innerHTML='';paintColors.forEach((c,i)=>{const b=document.createElement('button');b.className='paint-swatch'+(i===0?' active':'');b.style.background=c;b.type='button';b.setAttribute('aria-label','Cor '+(i+1));b.onclick=()=>choosePaint(c,b);palette.appendChild(b)});
+ renderAnimal();
+}
+function chooseAnimal(i){selectedAnimal=i;paintHistory=[];document.querySelectorAll('.animal-choice').forEach((b,n)=>b.classList.toggle('active',n===i));renderAnimal()}
+function choosePaint(c,button){selectedPaint=c;document.querySelectorAll('.paint-swatch').forEach(b=>b.classList.remove('active'));button.classList.add('active');paintTool='brush';document.getElementById('brushTool').classList.add('active');document.getElementById('eraserTool').classList.remove('active');document.getElementById('toolHint').textContent='Cor escolhida! Agora toque em uma parte do desenho.'}
+function setPaintTool(tool){paintTool=tool;document.getElementById('brushTool').classList.toggle('active',tool==='brush');document.getElementById('eraserTool').classList.toggle('active',tool==='eraser');document.getElementById('toolHint').textContent=tool==='eraser'?'Toque nas partes para deixá-las brancas.':'Escolha uma cor e toque nas partes do desenho.'}
+function renderAnimal(){const a=paintAnimals[selectedAnimal],art=document.getElementById('animalArt');document.getElementById('paintAnimalName').textContent=a.name;art.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 400" role="img" aria-label="Desenho de '+a.name+'"><rect x="8" y="8" width="424" height="384" rx="24" fill="#fffdf8"/>'+a.parts.map(p=>p.replace('class="paintable"','class="paintable" fill="#ffffff" stroke="#40374a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"')).join('')+'</svg>';
+ art.querySelectorAll('.paintable').forEach((el,index)=>el.addEventListener('click',()=>{if(selectedSticker){stampSticker(selectedSticker);return}paintHistory.push({index,fill:el.getAttribute('fill')});el.setAttribute('fill',paintTool==='eraser'?'#ffffff':selectedPaint)}));
+}
+function undoPaint(){const item=paintHistory.pop();if(!item){document.getElementById('toolHint').textContent='Ainda não há pintura para desfazer.';return}const el=document.querySelectorAll('#animalArt .paintable')[item.index];if(el)el.setAttribute('fill',item.fill)}
+function clearAnimal(){paintHistory=[];selectedSticker=null;renderAnimal()}
+function setSticker(sticker){selectedSticker=sticker;document.getElementById('toolHint').textContent='Adesivo '+sticker+' selecionado. Toque no desenho para colocar.'}
+function stampSticker(sticker){const svg=document.querySelector('#animalArt svg');if(!svg)return;const ns='http://www.w3.org/2000/svg',t=document.createElementNS(ns,'text');t.setAttribute('x','220');t.setAttribute('y','205');t.setAttribute('text-anchor','middle');t.setAttribute('font-size','48');t.textContent=sticker;svg.appendChild(t);selectedSticker=null;document.getElementById('toolHint').textContent='Adesivo colocado! Escolha outra ferramenta.'}
+function saveAnimal(){const svg=document.querySelector('#animalArt svg');if(!svg)return;const copy=svg.cloneNode(true);copy.setAttribute('xmlns','http://www.w3.org/2000/svg');const blob=new Blob([new XMLSerializer().serializeToString(copy)],{type:'image/svg+xml;charset=utf-8'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='meu-desenho-'+paintAnimals[selectedAnimal].id+'.svg';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);document.getElementById('toolHint').textContent='Seu desenho foi salvo!'}
+document.addEventListener('DOMContentLoaded',initColoring);
+
 </script>
 </body></html>
