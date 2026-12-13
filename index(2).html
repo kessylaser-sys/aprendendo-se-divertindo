@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#8154d8">
+<title>Aprendendo se Divertindo</title>
+<style>
+:root{--purple:#8154d8;--pink:#ff6fae;--blue:#45b8e8;--yellow:#ffd34e;--green:#68c98a;--ink:#34264f}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:linear-gradient(160deg,#f4eaff,#fff8ef);color:var(--ink)}
+header{background:linear-gradient(115deg,#8555df,#b66be8);color:white;padding:22px 16px 28px;border-radius:0 0 28px 28px;box-shadow:0 5px 18px #6d45a533}
+.top{max-width:980px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:clamp(21px,5vw,32px);font-weight:900;line-height:1.1}.tag{margin-top:7px;font-size:14px;opacity:.95}.star{font-size:36px}
+main{max-width:980px;margin:22px auto;padding:0 14px 40px}.welcome{background:white;border-radius:22px;padding:18px;box-shadow:0 5px 18px #45315c12;margin-bottom:20px}.welcome h2{margin:0 0 5px;font-size:22px}.welcome p{margin:0;color:#716780}
+h3{margin:22px 2px 12px;font-size:19px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{border:0;border-radius:20px;padding:16px 12px;min-height:145px;text-align:left;color:var(--ink);background:white;box-shadow:0 5px 14px #45315c14;cursor:pointer;transition:transform .15s}
+.tile:active{transform:scale(.97)}.emoji{font-size:42px;display:block;margin-bottom:8px}.tile strong{font-size:17px;display:block}.tile small{color:#756b83;font-size:13px}
+.tile:nth-child(4n+1){border-bottom:5px solid var(--pink)}.tile:nth-child(4n+2){border-bottom:5px solid var(--blue)}.tile:nth-child(4n+3){border-bottom:5px solid var(--yellow)}.tile:nth-child(4n){border-bottom:5px solid var(--green)}
+footer{text-align:center;color:#887d96;font-size:12px;padding:20px}
+.screen{display:none}.screen.active{display:block}.back{border:0;background:#fff;border-radius:14px;padding:10px 15px;font-weight:800;color:var(--purple);box-shadow:0 3px 10px #3331;cursor:pointer;margin-bottom:14px}
+.panel{background:#fff;border-radius:22px;padding:18px;box-shadow:0 5px 18px #45315c12}
+.panel h2{margin:2px 0 8px}.muted{color:#756b83}.palette{display:flex;flex-wrap:wrap;gap:9px;margin:15px 0}.color{width:34px;height:34px;border:3px solid white;box-shadow:0 0 0 1px #bbb;border-radius:50%;cursor:pointer}.color.selected{outline:3px solid var(--purple)}
+.canvas{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;max-width:430px;margin:auto}.cell{aspect-ratio:1;border:2px solid #e8e1f0;border-radius:10px;background:#fff;font-size:clamp(20px,7vw,34px);cursor:pointer}
+.letters{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:15px}.letter{background:#f3eaff;border:0;border-radius:15px;min-height:65px;font-size:27px;font-weight:900;color:#7546c2;cursor:pointer}
+.big-number{text-align:center;font-size:72px;font-weight:900;color:#8154d8;margin:12px}.count-controls{display:flex;justify-content:center;gap:12px;align-items:center}.round{border:0;border-radius:50%;width:52px;height:52px;font-size:25px;background:#ffe18a;cursor:pointer}
+.memory{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:15px}.mem{aspect-ratio:1;border:0;border-radius:14px;background:#8154d8;color:white;font-size:30px;cursor:pointer}
+.notice{font-size:12px;color:#81758f;margin-top:18px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tile{min-height:160px}.letters{grid-template-columns:repeat(7,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="top"><div><div class="brand">🌈 Aprendendo se Divertindo</div><div class="tag">Brincar, descobrir e aprender!</div></div><div class="star">⭐</div></div></header>
+<main>
+<section id="home" class="screen active">
+ <div class="welcome"><h2>Olá, pequeno explorador! 👋</h2><p>Escolha uma atividade e vamos aprender brincando.</p></div>
+ <h3>🎨 Vamos criar</h3>
+ <div class="grid">
+  <button class="tile" onclick="openGame('color')"><span class="emoji">🖍️</span><strong>Colorir</strong><small>Escolha cores e pinte o desenho</small></button>
+  <button class="tile" onclick="openGame('letters')"><span class="emoji">🔤</span><strong>Alfabeto</strong><small>Conheça as letras</small></button>
+  <button class="tile" onclick="openGame('numbers')"><span class="emoji">🔢</span><strong>Números</strong><small>Conte de 1 até 10</small></button>
+  <button class="tile" onclick="openGame('memory')"><span class="emoji">🧠</span><strong>Jogo da memória</strong><small>Encontre os pares</small></button>
+  <button class="tile" onclick="alert('A próxima atividade será um quebra-cabeça!')"><span class="emoji">🧩</span><strong>Quebra-cabeça</strong><small>Monte figuras divertidas</small></button>
+  <button class="tile" onclick="alert('A próxima atividade terá sons e músicas infantis originais!')"><span class="emoji">🎵</span><strong>Música e sons</strong><small>Explore sons e ritmos</small></button>
+ </div>
+ <p class="notice">Área de demonstração inicial. As atividades serão ampliadas nas próximas versões.</p>
+</section>
+<section id="color" class="screen">
+ <button class="back" onclick="goHome()">← Voltar</button><div class="panel"><h2>🖍️ Vamos colorir!</h2><p class="muted">Escolha uma cor e toque nos quadradinhos.</p>
+ <div class="palette" id="palette"></div><div class="canvas" id="canvas"></div>
+ <p style="text-align:center"><button class="back" onclick="resetCanvas()">Limpar desenho</button></p></div>
+</section>
+<section id="letters" class="screen">
+ <button class="back" onclick="goHome()">← Voltar</button><div class="panel"><h2>🔤 Aprendendo as letras</h2><p class="muted">Toque em uma letra para ouvir seu nome.</p><div class="letters" id="lettersGrid"></div><p id="letterMsg" style="text-align:center;font-weight:800;color:#8154d8">Vamos aprender o alfabeto!</p></div>
+</section>
+<section id="numbers" class="screen">
+ <button class="back" onclick="goHome()">← Voltar</button><div class="panel"><h2>🔢 Vamos contar!</h2><p class="muted" style="text-align:center">Use os botões para contar os objetos.</p><div class="big-number" id="number">1</div><div id="objects" style="text-align:center;font-size:30px;min-height:75px">⭐</div><div class="count-controls"><button class="round" onclick="changeNumber(-1)">−</button><button class="round" onclick="changeNumber(1)">+</button></div><p id="countMsg" style="text-align:center;color:#8154d8;font-weight:800">Muito bem! Vamos contar.</p></div>
+</section>
+<section id="memory" class="screen">
+ <button class="back" onclick="goHome()">← Voltar</button><div class="panel"><h2>🧠 Jogo da memória</h2><p class="muted">Encontre os pares iguais.</p><div class="memory" id="memoryGrid"></div><p id="memoryMsg" style="text-align:center;font-weight:800;color:#8154d8">Encontre os 4 pares!</p><button class="back" onclick="startMemory()">Jogar novamente</button></div>
+</section>
+</main>
+<footer>Aprendendo se Divertindo · Um espaço de brincadeiras e descobertas 💜</footer>
+<script>
+const screens=['home','color','letters','numbers','memory'];
+function openGame(id){screens.forEach(s=>document.getElementById(s).classList.toggle('active',s===id));if(id==='memory')startMemory();window.scrollTo(0,0)}
+function goHome(){openGame('home')}
+const colors=['#ff5f7e','#ff9f43','#ffd84d','#75cf83','#48b9e8','#9270df','#ed83c5','#8b6b52','#ffffff'];
+let chosen=colors[0];
+const palette=document.getElementById('palette');
+colors.forEach((c,i)=>{let b=document.createElement('button');b.className='color'+(i===0?' selected':'');b.style.background=c;b.setAttribute('aria-label','Selecionar cor');b.onclick=()=>{chosen=c;document.querySelectorAll('.color').forEach(x=>x.classList.remove('selected'));b.classList.add('selected')};palette.appendChild(b)});
+const canvas=document.getElementById('canvas');
+function resetCanvas(){canvas.innerHTML='';for(let i=0;i<25;i++){let b=document.createElement('button');b.className='cell';b.setAttribute('aria-label','Pintar espaço');b.onclick=()=>b.style.background=chosen;canvas.appendChild(b)}}
+resetCanvas();
+const letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');const lg=document.getElementById('lettersGrid');
+letters.forEach(l=>{let b=document.createElement('button');b.className='letter';b.textContent=l;b.onclick=()=>{document.getElementById('letterMsg').textContent='Esta é a letra '+l+'!';if('speechSynthesis'in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(l))}};lg.appendChild(b)});
+let n=1;function renderNumber(){document.getElementById('number').textContent=n;document.getElementById('objects').textContent='⭐'.repeat(n);document.getElementById('countMsg').textContent=n===10?'Parabéns! Você chegou ao 10!':'Você contou '+n+' estrela'+(n>1?'s':'')+'!'}function changeNumber(d){n=Math.max(1,Math.min(10,n+d));renderNumber()}
+let first=null,lock=false,matched=0;function startMemory(){const vals=['🐻','🐸','🦋','🐱','🐻','🐸','🦋','🐱'].sort(()=>Math.random()-.5);first=null;lock=false;matched=0;const g=document.getElementById('memoryGrid');g.innerHTML='';vals.forEach((v,i)=>{let b=document.createElement('button');b.className='mem';b.textContent='❔';b.dataset.value=v;b.dataset.index=i;b.onclick=()=>flip(b);g.appendChild(b)});document.getElementById('memoryMsg').textContent='Encontre os 4 pares!'}
+function flip(b){if(lock||b.textContent!=='❔')return;b.textContent=b.dataset.value;if(!first){first=b;return}if(first.dataset.value===b.dataset.value){first.disabled=true;b.disabled=true;first=null;matched++;if(matched===4)document.getElementById('memoryMsg').textContent='🎉 Parabéns! Você encontrou todos os pares!'}else{lock=true;let prev=first;first=null;setTimeout(()=>{prev.textContent='❔';b.textContent='❔';lock=false},750)}}
+</script>
+</body></html>
