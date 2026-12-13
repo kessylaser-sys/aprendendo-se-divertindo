@@ -35,14 +35,41 @@ footer{text-align:center;color:#887d96;font-size:12px;padding:20px}
 .music-btn:active{transform:scale(.97)}.music-status{text-align:center;min-height:44px;color:#7546c2;font-weight:800;margin-top:15px}
 .levels{display:flex;gap:8px;flex-wrap:wrap}.levels button{border:0;border-radius:12px;padding:9px 12px;background:#ffe9a8;font-weight:800}
 @media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tile{min-height:160px}.letters{grid-template-columns:repeat(7,1fr)}}
+
+/* NOVA IDENTIDADE VISUAL: mundo infantil colorido e acolhedor */
+:root{--purple:#7046cf;--pink:#ff6b9d;--blue:#39bde2;--yellow:#ffd34e;--green:#5bc88a;--ink:#30234c}
+body{background:radial-gradient(circle at 8% 12%,#fff1c9 0 8%,transparent 22%),radial-gradient(circle at 94% 30%,#e7f8ff 0 9%,transparent 24%),linear-gradient(160deg,#f7edff,#fff9f0 55%,#eaf9f1)}
+header{position:relative;overflow:hidden;background:linear-gradient(120deg,#7046cf 0%,#a34fe0 55%,#f06ca8 100%);padding:25px 16px 34px;border-radius:0 0 34px 34px;box-shadow:0 9px 25px #7046cf35}
+header:before,header:after{content:"";position:absolute;border-radius:50%;background:#ffffff20;pointer-events:none}
+header:before{width:150px;height:150px;right:-35px;top:-70px}header:after{width:85px;height:85px;right:105px;bottom:-52px}
+.brand{letter-spacing:-.7px;text-shadow:0 2px 5px #39205a35}.tag{font-weight:650;letter-spacing:.2px}.star{filter:drop-shadow(0 4px 2px #4b287a55);animation:floaty 3s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-7px) rotate(7deg)}}
+main{max-width:980px;margin:18px auto;padding:0 14px 42px}
+.welcome{position:relative;overflow:hidden;min-height:178px;padding:22px 145px 22px 20px;border-radius:28px;background:linear-gradient(115deg,#fff 0%,#fff8e8 100%);box-shadow:0 10px 25px #4d2b7615;border:2px solid #fff}
+.welcome:after{content:"🦊";position:absolute;right:15px;bottom:4px;font-size:108px;filter:drop-shadow(0 8px 4px #4b286633);transform:rotate(5deg)}
+.welcome:before{content:"✨";position:absolute;right:112px;top:20px;font-size:27px;animation:floaty 2.5s ease-in-out infinite}
+.welcome h2{font-size:clamp(20px,5vw,27px);line-height:1.15;color:#5735a0}.welcome p{font-size:14px;line-height:1.45;color:#756783;font-weight:600}
+h3{font-size:20px;color:#54378e;margin:23px 4px 13px}
+.grid{gap:13px}.tile{position:relative;overflow:hidden;min-height:158px;padding:17px 14px 18px;border-radius:24px;border:2px solid #fff;box-shadow:0 8px 18px #4d2b7617;transition:transform .18s,box-shadow .18s}
+.tile:before{content:"";position:absolute;width:85px;height:85px;border-radius:50%;right:-27px;top:-32px;background:#ffffff70}
+.tile:active{transform:scale(.96);box-shadow:0 3px 8px #4d2b7620}
+.tile:nth-child(1){background:linear-gradient(145deg,#fff0f5,#ffdce8)}.tile:nth-child(2){background:linear-gradient(145deg,#edfaff,#d6f3ff)}.tile:nth-child(3){background:linear-gradient(145deg,#fff9df,#ffedaa)}.tile:nth-child(4){background:linear-gradient(145deg,#effff4,#d8f8e3)}.tile:nth-child(5){background:linear-gradient(145deg,#f5efff,#e7dcff)}.tile:nth-child(6){background:linear-gradient(145deg,#fff0e6,#ffdfc9)}
+.tile:nth-child(n){border-bottom:0}.emoji{position:relative;font-size:48px;line-height:1.05;margin-bottom:10px;filter:drop-shadow(0 4px 2px #4d2b7620)}.tile strong{font-size:17px;color:#3d2b5c}.tile small{display:block;margin-top:4px;line-height:1.35;color:#665b78;font-weight:600}
+.panel{border:2px solid #fff;border-radius:26px;box-shadow:0 10px 24px #4d2b7614}.back{border-radius:16px;background:#fff;color:#6945bc;font-size:15px;padding:11px 17px}.letter,.mem,.music-btn,.piece,.round{box-shadow:0 4px 9px #45315c13;transition:transform .15s}.letter:active,.mem:active,.music-btn:active,.piece:active,.round:active{transform:scale(.94)}
+.puzzle-slot{background:linear-gradient(145deg,#fff,#f4edff);border:3px dashed #bda7e7;min-height:118px}.puzzle-slot.done{background:linear-gradient(145deg,#edfff3,#d7f7e2)}.piece{background:linear-gradient(145deg,#fff3c8,#ffe39a);border:2px solid #fff;border-radius:18px;font-size:42px}
+.music-btn{background:linear-gradient(145deg,#f5edff,#e9ddff);border:2px solid #fff;color:#5735a0;font-size:15px}.music-btn:nth-child(2n){background:linear-gradient(145deg,#eafaff,#d7f4ff)}.music-btn:nth-child(3n){background:linear-gradient(145deg,#fff4e8,#ffe3cc)}
+.notice{background:#ffffffa8;padding:10px 12px;border-radius:14px;line-height:1.4}
+footer{font-weight:650;color:#75658d}
+@media(max-width:390px){.welcome{padding-right:122px}.welcome:after{font-size:88px;right:8px}.welcome:before{right:80px}.tile{min-height:148px}}
+
 </style>
 </head>
 <body>
 <header><div class="top"><div><div class="brand">🌈 Aprendendo se Divertindo</div><div class="tag">Brincar, descobrir e aprender!</div></div><div class="star">⭐</div></div></header>
 <main>
 <section id="home" class="screen active">
- <div class="welcome"><h2>Olá, pequeno explorador! 👋</h2><p>Escolha uma atividade e vamos aprender brincando.</p></div>
- <h3>🎨 Vamos criar</h3>
+ <div class="welcome"><h2>Olá, pequeno explorador! 👋</h2><p>O mundo está cheio de descobertas! Escolha uma aventura e venha brincar, criar e aprender. 🌟</p></div>
+ <h3>🎮 Escolha sua aventura</h3>
  <div class="grid">
   <button class="tile" onclick="openGame('color')"><span class="emoji">🖍️</span><strong>Colorir</strong><small>Escolha cores e pinte o desenho</small></button>
   <button class="tile" onclick="openGame('letters')"><span class="emoji">🔤</span><strong>Alfabeto</strong><small>Conheça as letras</small></button>
@@ -51,7 +78,7 @@ footer{text-align:center;color:#887d96;font-size:12px;padding:20px}
   <button class="tile" onclick="openGame('puzzle')"><span class="emoji">🧩</span><strong>Quebra-cabeça</strong><small>Monte figuras divertidas</small></button>
   <button class="tile" onclick="openGame('music')"><span class="emoji">🎵</span><strong>Música e sons</strong><small>Explore sons e ritmos</small></button>
  </div>
- <p class="notice">Área de demonstração inicial. As atividades serão ampliadas nas próximas versões.</p>
+ <p class="notice">🌟 Cada brincadeira é uma nova descoberta. Divirta-se aprendendo!</p>
 </section>
 <section id="color" class="screen">
  <button class="back" onclick="goHome()">← Voltar</button><div class="panel"><h2>🖍️ Vamos colorir!</h2><p class="muted">Escolha uma cor e toque nos quadradinhos.</p>
