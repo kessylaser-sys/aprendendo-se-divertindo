@@ -41,7 +41,7 @@ footer{text-align:center;color:#887d96;font-size:12px;padding:20px}
 .paint-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(110deg,#fff0f6,#edf8ff);border-radius:22px;padding:16px 18px;margin-bottom:15px}
 .paint-heading h2{font-size:clamp(21px,5vw,29px);margin:4px 0}.paint-heading p{margin:0;color:#70677a;font-size:14px}.eyebrow{font-size:10px;font-weight:900;letter-spacing:1.5px;color:#e45b94}.paint-mascot{font-size:clamp(42px,10vw,64px);filter:drop-shadow(0 5px 2px #0001)}
 .animal-picker{display:flex;gap:9px;overflow-x:auto;padding:4px 2px 13px;scrollbar-width:thin}.animal-choice{flex:0 0 76px;border:2px solid #eee6f4;background:#fff;border-radius:17px;padding:8px 4px;font-size:28px;box-shadow:0 3px 8px #32204c0c}.animal-choice small{display:block;font-size:10px;font-weight:800;color:#655a70;margin-top:3px}.animal-choice.active{border-color:#ff80ae;background:#fff1f7;box-shadow:0 0 0 3px #ff80ae25}
-.paint-workspace{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:13px;align-items:stretch}.drawing-stage{background:#fff;border:2px solid #eee8f4;border-radius:22px;padding:10px;min-width:0}.drawing-top,.drawing-bottom{display:flex;justify-content:space-between;gap:8px;color:#716780;font-size:12px;font-weight:800;padding:4px 6px}.drawing-top span:last-child{color:#e45b94}.animal-art{display:grid;place-items:center;min-height:280px;background:radial-gradient(circle at 50% 45%,#fff 0,#fff 54%,#fffaf0 100%);border-radius:17px;overflow:hidden}.animal-art svg{width:100%;height:auto;max-height:420px;touch-action:manipulation}.paintable{cursor:pointer;transition:fill .12s}.paintable:active{opacity:.8}.art-line{stroke:#40374a;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.paint-tools{background:#f8f4ff;border-radius:22px;padding:14px}.paint-tools h3{font-size:14px;margin:3px 0 10px;color:#4e3c68}.paint-palette{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:0 0 15px}.paint-swatch{width:100%;aspect-ratio:1;border:3px solid #fff;border-radius:50%;box-shadow:0 1px 5px #0002}.paint-swatch.active{outline:3px solid #6c4bb3;transform:scale(1.06)}.tool-row{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:15px}.paint-tool,.paint-actions button{border:0;border-radius:13px;padding:11px 8px;background:#fff;color:#554568;font-weight:850;box-shadow:0 3px 8px #34204c12}.paint-tool.active{background:#6946b4;color:#fff}.sticker-row{display:flex;gap:7px;flex-wrap:wrap}.sticker-row button{border:0;background:#fff;border-radius:12px;width:39px;height:39px;font-size:21px}.tool-hint{font-size:11px;line-height:1.4;color:#766a84;min-height:32px}.paint-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.paint-actions button{flex:1;min-width:95px;background:#f2edfa}.paint-actions .save-art{background:#24a879;color:#fff}.animal-art .sticker-stamp{font-size:34px;cursor:pointer}
+.paint-workspace{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:13px;align-items:stretch}.drawing-stage{background:#fff;border:2px solid #eee8f4;border-radius:22px;padding:10px;min-width:0}.drawing-top,.drawing-bottom{display:flex;justify-content:space-between;gap:8px;color:#716780;font-size:12px;font-weight:800;padding:4px 6px}.drawing-top span:last-child{color:#e45b94}.animal-art{display:grid;place-items:center;min-height:280px;background:radial-gradient(circle at 50% 45%,#fff 0,#fff 54%,#fffaf0 100%);border-radius:17px;overflow:hidden}.animal-art svg{width:100%;height:auto;max-height:420px;touch-action:manipulation}.paintable{cursor:pointer;transition:fill .12s}.paintable:active{opacity:.8}.art-line{stroke:#40374a;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}.paint-tools{background:#f8f4ff;border-radius:22px;padding:14px}.paint-tools h3{font-size:14px;margin:3px 0 10px;color:#4e3c68}.paint-palette{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:0 0 15px}.paint-swatch{width:100%;aspect-ratio:1;border:3px solid #fff;border-radius:50%;box-shadow:0 1px 5px #0002}.paint-swatch.active{outline:3px solid #6c4bb3;transform:scale(1.06)}.tool-row{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:15px}.paint-tool,.paint-actions button{border:0;border-radius:13px;padding:11px 8px;background:#fff;color:#554568;font-weight:850;box-shadow:0 3px 8px #34204c12}.paint-tool.active{background:#6946b4;color:#fff}.sticker-row{display:flex;gap:7px;flex-wrap:wrap}.sticker-row button{border:0;background:#fff;border-radius:12px;width:39px;height:39px;font-size:21px}.tool-hint{font-size:11px;line-height:1.4;color:#766a84;min-height:32px}.paint-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.paint-actions button{flex:1;min-width:95px;background:#f2edfa}.paint-actions .save-art{background:#24a879;color:#fff}.animal-art .sticker-stamp{font-size:34px;cursor:pointer}
 @media(max-width:650px){.paint-workspace{grid-template-columns:1fr}.paint-tools{padding:12px}.paint-palette{grid-template-columns:repeat(8,1fr)}.animal-art{min-height:245px}.paint-tools h3{margin-top:7px}.tool-hint{min-height:0;margin-bottom:0}}
 
 </style>
@@ -126,43 +126,61 @@ function sing(kind){stopMusic();const status=document.getElementById('musicStatu
 // Jogo de colorir: desenhos SVG são criados diretamente no aplicativo (não dependem de imagens externas).
 const paintAnimals = [
  {id:'cat',name:'Gatinho',emoji:'🐱',parts:[
-  '<path class="paintable" d="M95 155 L105 55 L180 112 Q220 90 260 112 L335 55 L345 155 Q380 215 350 300 Q320 365 220 365 Q120 365 90 300 Q60 215 95 155Z"/>',
-  '<ellipse class="paintable" cx="220" cy="275" rx="92" ry="68"/>',
-  '<ellipse class="paintable" cx="170" cy="205" rx="15" ry="22"/><ellipse class="paintable" cx="270" cy="205" rx="15" ry="22"/>',
-  '<path class="paintable" d="M205 245 Q220 260 235 245 Q220 275 205 245Z"/>',
-  '<path class="paintable" d="M125 260 Q75 245 55 270 M125 280 Q75 285 55 305 M315 260 Q365 245 385 270 M315 280 Q365 285 385 305" fill="none"/>'
+  '<path class="paintable" d="M105 158 L91 55 Q89 39 105 49 L177 105 Q220 82 263 105 L335 49 Q351 39 349 55 L335 158 Q370 198 358 259 Q345 337 275 354 Q220 369 165 354 Q95 337 82 259 Q70 198 105 158Z"/>',
+  '<path class="paintable" d="M112 83 L158 119 L119 145Z"/><path class="paintable" d="M328 83 L282 119 L321 145Z"/>',
+  '<ellipse class="paintable" cx="220" cy="265" rx="69" ry="53"/>',
+  '<ellipse class="paintable" cx="170" cy="205" rx="18" ry="25"/><ellipse class="paintable" cx="270" cy="205" rx="18" ry="25"/>',
+  '<path class="paintable" d="M202 246 Q220 231 238 246 Q235 267 220 269 Q205 267 202 246Z"/>',
+  '<path class="art-line" d="M220 267 Q213 288 195 288 M220 267 Q227 288 245 288 M145 249 Q105 235 79 247 M145 266 Q104 265 78 278 M295 249 Q335 235 361 247 M295 266 Q336 265 362 278 M158 177 Q170 166 182 177 M258 177 Q270 166 282 177" fill="none"/>',
+  '<circle class="paintable" cx="170" cy="205" r="6"/><circle class="paintable" cx="270" cy="205" r="6"/>',
+  '<path class="art-line" d="M121 313 Q145 329 169 315 M271 315 Q295 329 319 313" fill="none"/>'
  ]},
  {id:'dog',name:'Cachorrinho',emoji:'🐶',parts:[
-  '<path class="paintable" d="M115 135 Q55 100 65 235 Q70 315 145 285 L295 285 Q370 315 375 235 Q385 100 325 135 Q290 85 220 90 Q150 85 115 135Z"/>',
-  '<ellipse class="paintable" cx="220" cy="285" rx="105" ry="62"/>',
-  '<ellipse class="paintable" cx="170" cy="205" rx="14" ry="20"/><ellipse class="paintable" cx="270" cy="205" rx="14" ry="20"/>',
-  '<ellipse class="paintable" cx="220" cy="250" rx="38" ry="27"/><ellipse class="paintable" cx="220" cy="240" rx="13" ry="10"/>'
+  '<path class="paintable" d="M127 143 Q79 89 56 142 Q37 199 75 270 Q91 301 133 281Z"/><path class="paintable" d="M313 143 Q361 89 384 142 Q403 199 365 270 Q349 301 307 281Z"/>',
+  '<path class="paintable" d="M111 151 Q121 91 220 91 Q319 91 329 151 L343 246 Q342 326 220 348 Q98 326 97 246Z"/>',
+  '<ellipse class="paintable" cx="220" cy="275" rx="88" ry="67"/>',
+  '<ellipse class="paintable" cx="169" cy="207" rx="17" ry="22"/><ellipse class="paintable" cx="271" cy="207" rx="17" ry="22"/>',
+  '<ellipse class="paintable" cx="220" cy="253" rx="43" ry="34"/><path class="paintable" d="M198 237 Q220 218 242 237 Q239 259 220 261 Q201 259 198 237Z"/>',
+  '<path class="paintable" d="M193 284 Q220 306 247 284 Q244 326 220 328 Q196 326 193 284Z"/>',
+  '<circle class="paintable" cx="169" cy="207" r="6"/><circle class="paintable" cx="271" cy="207" r="6"/>',
+  '<path class="art-line" d="M151 160 Q170 145 188 160 M252 160 Q270 145 289 160 M203 305 Q220 314 237 305" fill="none"/>'
  ]},
  {id:'fish',name:'Peixinho',emoji:'🐠',parts:[
-  '<path class="paintable" d="M105 220 Q165 105 290 160 Q330 180 350 220 Q330 260 290 280 Q165 335 105 220Z"/>',
-  '<path class="paintable" d="M110 220 L35 150 L35 290Z"/>',
-  '<path class="paintable" d="M205 155 Q235 95 270 145Z"/><path class="paintable" d="M205 285 Q235 345 270 295Z"/>',
-  '<circle class="paintable" cx="285" cy="205" r="10"/>'
+  '<path class="paintable" d="M100 218 Q154 115 272 145 Q326 158 354 218 Q326 278 272 291 Q154 321 100 218Z"/>',
+  '<path class="paintable" d="M112 218 L35 145 Q20 218 35 291Z"/>',
+  '<path class="paintable" d="M191 151 Q220 89 270 142 Q237 169 191 151Z"/><path class="paintable" d="M191 285 Q220 347 270 294 Q237 267 191 285Z"/>',
+  '<path class="paintable" d="M218 185 Q263 218 218 252 Q190 218 218 185Z"/>',
+  '<circle class="paintable" cx="298" cy="195" r="18"/><circle class="paintable" cx="303" cy="195" r="6"/>',
+  '<path class="art-line" d="M125 218 Q170 185 211 218 Q170 251 125 218 M250 160 Q272 177 282 190 M250 276 Q272 259 282 246" fill="none"/>',
+  '<path class="paintable" d="M161 184 Q177 169 191 184 Q177 199 161 184Z"/><path class="paintable" d="M161 252 Q177 237 191 252 Q177 267 161 252Z"/>'
  ]},
  {id:'butterfly',name:'Borboleta',emoji:'🦋',parts:[
-  '<path class="paintable" d="M205 210 Q110 55 55 125 Q15 220 190 250 Q70 315 115 365 Q175 375 215 265Z"/>',
-  '<path class="paintable" d="M235 210 Q330 55 385 125 Q425 220 250 250 Q370 315 325 365 Q265 375 225 265Z"/>',
-  '<ellipse class="paintable" cx="220" cy="245" rx="19" ry="90"/>',
-  '<path class="paintable" d="M210 160 Q165 90 145 105 M230 160 Q275 90 295 105" fill="none"/>'
+  '<path class="paintable" d="M207 190 Q143 62 68 91 Q15 112 46 208 Q65 269 190 251 Q76 285 101 351 Q127 393 207 286Z"/>',
+  '<path class="paintable" d="M233 190 Q297 62 372 91 Q425 112 394 208 Q375 269 250 251 Q364 285 339 351 Q313 393 233 286Z"/>',
+  '<path class="paintable" d="M199 204 Q126 159 99 189 Q78 218 181 237Z"/><path class="paintable" d="M241 204 Q314 159 341 189 Q362 218 259 237Z"/>',
+  '<ellipse class="paintable" cx="220" cy="240" rx="22" ry="91"/>',
+  '<circle class="paintable" cx="220" cy="137" r="27"/>',
+  '<path class="art-line" d="M207 118 Q174 62 147 66 M233 118 Q266 62 293 66 M206 273 Q220 289 234 273" fill="none"/>',
+  '<circle class="paintable" cx="123" cy="157" r="17"/><circle class="paintable" cx="317" cy="157" r="17"/><circle class="paintable" cx="145" cy="302" r="15"/><circle class="paintable" cx="295" cy="302" r="15"/>'
  ]},
  {id:'turtle',name:'Tartaruga',emoji:'🐢',parts:[
-  '<ellipse class="paintable" cx="220" cy="235" rx="120" ry="90"/>',
-  '<circle class="paintable" cx="355" cy="225" r="43"/>',
-  '<ellipse class="paintable" cx="135" cy="145" rx="35" ry="25"/><ellipse class="paintable" cx="135" cy="315" rx="35" ry="25"/><ellipse class="paintable" cx="275" cy="145" rx="35" ry="25"/><ellipse class="paintable" cx="275" cy="315" rx="35" ry="25"/>',
-  '<path class="paintable" d="M145 220 Q220 125 295 220 Q220 320 145 220Z"/>',
-  '<circle class="paintable" cx="370" cy="212" r="7"/>'
+  '<ellipse class="paintable" cx="220" cy="230" rx="119" ry="88"/>',
+  '<path class="paintable" d="M295 213 Q328 166 369 190 Q402 214 375 257 Q345 291 302 257Z"/>',
+  '<path class="paintable" d="M127 162 Q89 124 69 153 Q52 184 102 204Z"/><path class="paintable" d="M127 294 Q87 330 69 300 Q52 270 102 251Z"/><path class="paintable" d="M267 160 Q302 122 324 151 Q341 183 292 204Z"/><path class="paintable" d="M267 296 Q304 333 324 303 Q341 272 292 251Z"/>',
+  '<path class="paintable" d="M220 153 L270 190 L252 250 L188 250 L170 190Z"/>',
+  '<path class="paintable" d="M220 250 L252 250 L270 285 L220 307 L170 285 L188 250Z"/>',
+  '<circle class="paintable" cx="365" cy="211" r="8"/><circle class="paintable" cx="365" cy="211" r="3"/>',
+  '<path class="art-line" d="M220 153 L220 307 M170 190 L270 190 M188 250 L252 250 M330 267 Q346 278 361 264" fill="none"/>'
  ]},
  {id:'bunny',name:'Coelhinho',emoji:'🐰',parts:[
-  '<path class="paintable" d="M145 160 Q95 15 145 25 Q195 30 190 160Z"/>',
-  '<path class="paintable" d="M250 160 Q245 30 295 25 Q345 15 295 160Z"/>',
-  '<ellipse class="paintable" cx="220" cy="225" rx="115" ry="105"/>',
-  '<ellipse class="paintable" cx="170" cy="215" rx="13" ry="19"/><ellipse class="paintable" cx="270" cy="215" rx="13" ry="19"/>',
-  '<path class="paintable" d="M205 260 Q220 245 235 260 Q220 280 205 260Z"/>'
+  '<path class="paintable" d="M145 171 Q83 41 119 23 Q169 3 193 157Z"/><path class="paintable" d="M295 171 Q357 41 321 23 Q271 3 247 157Z"/>',
+  '<path class="paintable" d="M122 104 Q140 44 159 82 L177 151Z"/><path class="paintable" d="M318 104 Q300 44 281 82 L263 151Z"/>',
+  '<ellipse class="paintable" cx="220" cy="235" rx="111" ry="112"/>',
+  '<ellipse class="paintable" cx="220" cy="294" rx="66" ry="48"/>',
+  '<ellipse class="paintable" cx="171" cy="221" rx="16" ry="23"/><ellipse class="paintable" cx="269" cy="221" rx="16" ry="23"/>',
+  '<path class="paintable" d="M204 261 Q220 246 236 261 Q232 280 220 280 Q208 280 204 261Z"/>',
+  '<circle class="paintable" cx="220" cy="335" r="24"/>',
+  '<path class="art-line" d="M220 279 Q204 299 184 290 M220 279 Q236 299 256 290 M150 251 Q123 243 110 256 M290 251 Q317 243 330 256" fill="none"/>'
  ]}
 ];
 let selectedAnimal=0, selectedPaint='#ff8fab', paintTool='brush', paintHistory=[], selectedSticker=null;
@@ -177,7 +195,7 @@ function initColoring(){
 function chooseAnimal(i){selectedAnimal=i;paintHistory=[];document.querySelectorAll('.animal-choice').forEach((b,n)=>b.classList.toggle('active',n===i));renderAnimal()}
 function choosePaint(c,button){selectedPaint=c;document.querySelectorAll('.paint-swatch').forEach(b=>b.classList.remove('active'));button.classList.add('active');paintTool='brush';document.getElementById('brushTool').classList.add('active');document.getElementById('eraserTool').classList.remove('active');document.getElementById('toolHint').textContent='Cor escolhida! Agora toque em uma parte do desenho.'}
 function setPaintTool(tool){paintTool=tool;document.getElementById('brushTool').classList.toggle('active',tool==='brush');document.getElementById('eraserTool').classList.toggle('active',tool==='eraser');document.getElementById('toolHint').textContent=tool==='eraser'?'Toque nas partes para deixá-las brancas.':'Escolha uma cor e toque nas partes do desenho.'}
-function renderAnimal(){const a=paintAnimals[selectedAnimal],art=document.getElementById('animalArt');document.getElementById('paintAnimalName').textContent=a.name;art.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 400" role="img" aria-label="Desenho de '+a.name+'"><rect x="8" y="8" width="424" height="384" rx="24" fill="#fffdf8"/>'+a.parts.map(p=>p.replace('class="paintable"','class="paintable" fill="#ffffff" stroke="#40374a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"')).join('')+'</svg>';
+function renderAnimal(){const a=paintAnimals[selectedAnimal],art=document.getElementById('animalArt');document.getElementById('paintAnimalName').textContent=a.name;art.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 400" role="img" aria-label="Desenho de '+a.name+'"><rect x="8" y="8" width="424" height="384" rx="24" fill="#fffdf8"/>'+a.parts.map(p=>p.replace('class="paintable"','class="paintable" fill="#ffffff" stroke="#40374a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"')).join('')+'</svg>';
  art.querySelectorAll('.paintable').forEach((el,index)=>el.addEventListener('click',()=>{if(selectedSticker){stampSticker(selectedSticker);return}paintHistory.push({index,fill:el.getAttribute('fill')});el.setAttribute('fill',paintTool==='eraser'?'#ffffff':selectedPaint)}));
 }
 function undoPaint(){const item=paintHistory.pop();if(!item){document.getElementById('toolHint').textContent='Ainda não há pintura para desfazer.';return}const el=document.querySelectorAll('#animalArt .paintable')[item.index];if(el)el.setAttribute('fill',item.fill)}
