@@ -24,6 +24,16 @@ footer{text-align:center;color:#887d96;font-size:12px;padding:20px}
 .big-number{text-align:center;font-size:72px;font-weight:900;color:#8154d8;margin:12px}.count-controls{display:flex;justify-content:center;gap:12px;align-items:center}.round{border:0;border-radius:50%;width:52px;height:52px;font-size:25px;background:#ffe18a;cursor:pointer}
 .memory{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:15px}.mem{aspect-ratio:1;border:0;border-radius:14px;background:#8154d8;color:white;font-size:30px;cursor:pointer}
 .notice{font-size:12px;color:#81758f;margin-top:18px}
+.puzzle-board{display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:8px;max-width:360px;margin:16px auto}
+.puzzle-slot{min-height:125px;border:3px dashed #cbb8e8;border-radius:16px;background:#faf7ff;display:grid;place-items:center;font-size:48px;cursor:pointer}
+.puzzle-slot.done{border-style:solid;border-color:#68c98a;background:#effcf3}
+.puzzle-pieces{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:16px auto}
+.piece{border:0;border-radius:14px;background:#f3eaff;padding:13px 17px;font-size:38px;min-width:76px;cursor:grab;touch-action: manipulation}
+.piece.selected{outline:4px solid #ffb84d;background:#fff4d8}
+.music-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+.music-btn{border:0;border-radius:16px;background:#f3eaff;padding:15px 10px;font-weight:800;color:#56368e;font-size:15px;min-height:76px;cursor:pointer}
+.music-btn:active{transform:scale(.97)}.music-status{text-align:center;min-height:44px;color:#7546c2;font-weight:800;margin-top:15px}
+.levels{display:flex;gap:8px;flex-wrap:wrap}.levels button{border:0;border-radius:12px;padding:9px 12px;background:#ffe9a8;font-weight:800}
 @media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tile{min-height:160px}.letters{grid-template-columns:repeat(7,1fr)}}
 </style>
 </head>
@@ -38,8 +48,8 @@ footer{text-align:center;color:#887d96;font-size:12px;padding:20px}
   <button class="tile" onclick="openGame('letters')"><span class="emoji">🔤</span><strong>Alfabeto</strong><small>Conheça as letras</small></button>
   <button class="tile" onclick="openGame('numbers')"><span class="emoji">🔢</span><strong>Números</strong><small>Conte de 1 até 10</small></button>
   <button class="tile" onclick="openGame('memory')"><span class="emoji">🧠</span><strong>Jogo da memória</strong><small>Encontre os pares</small></button>
-  <button class="tile" onclick="alert('A próxima atividade será um quebra-cabeça!')"><span class="emoji">🧩</span><strong>Quebra-cabeça</strong><small>Monte figuras divertidas</small></button>
-  <button class="tile" onclick="alert('A próxima atividade terá sons e músicas infantis originais!')"><span class="emoji">🎵</span><strong>Música e sons</strong><small>Explore sons e ritmos</small></button>
+  <button class="tile" onclick="openGame('puzzle')"><span class="emoji">🧩</span><strong>Quebra-cabeça</strong><small>Monte figuras divertidas</small></button>
+  <button class="tile" onclick="openGame('music')"><span class="emoji">🎵</span><strong>Música e sons</strong><small>Explore sons e ritmos</small></button>
  </div>
  <p class="notice">Área de demonstração inicial. As atividades serão ampliadas nas próximas versões.</p>
 </section>
@@ -57,11 +67,30 @@ footer{text-align:center;color:#887d96;font-size:12px;padding:20px}
 <section id="memory" class="screen">
  <button class="back" onclick="goHome()">← Voltar</button><div class="panel"><h2>🧠 Jogo da memória</h2><p class="muted">Encontre os pares iguais.</p><div class="memory" id="memoryGrid"></div><p id="memoryMsg" style="text-align:center;font-weight:800;color:#8154d8">Encontre os 4 pares!</p><button class="back" onclick="startMemory()">Jogar novamente</button></div>
 </section>
+
+<section id="puzzle" class="screen">
+ <button class="back" onclick="goHome()">← Voltar</button><div class="panel"><h2>🧩 Quebra-cabeça divertido!</h2><p class="muted">Escolha a dificuldade. Arraste uma peça ou toque nela e depois no lugar certo.</p>
+ <div class="levels"><button onclick="startPuzzle(2)">Fácil · 2 peças</button><button onclick="startPuzzle(4)">Médio · 4 peças</button><button onclick="startPuzzle(6)">Desafio · 6 peças</button></div>
+ <p id="puzzleHint" style="text-align:center;font-weight:800;color:#7546c2">Monte a figura colocando cada peça no espaço certo.</p><div id="puzzleBoard" class="puzzle-board"></div><div id="puzzlePieces" class="puzzle-pieces"></div><p id="puzzleMsg" class="music-status">Vamos brincar!</p>
+ </div>
+</section>
+<section id="music" class="screen">
+ <button class="back" onclick="stopMusic();goHome()">← Voltar</button><div class="panel"><h2>🎵 Música e sons</h2><p class="muted">Toque em uma atividade para ouvir. A voz é sintetizada pelo próprio celular e pode variar conforme o aparelho.</p>
+ <div class="music-list">
+ <button class="music-btn" onclick="sing('alphabet')">🔤 Música do alfabeto</button>
+ <button class="music-btn" onclick="sing('numbers')">🔢 Música dos números</button>
+ <button class="music-btn" onclick="sing('animals')">🐮 Sons dos animais</button>
+ <button class="music-btn" onclick="sing('colors')">🌈 Cores e formas</button>
+ <button class="music-btn" onclick="sing('hello')">👋 Canção do olá</button>
+ <button class="music-btn" onclick="stopMusic()">⏹️ Parar som</button>
+ </div><p id="musicStatus" class="music-status" aria-live="polite">Escolha uma música!</p>
+ </div>
+</section>
 </main>
 <footer>Aprendendo se Divertindo · Um espaço de brincadeiras e descobertas 💜</footer>
 <script>
-const screens=['home','color','letters','numbers','memory'];
-function openGame(id){screens.forEach(s=>document.getElementById(s).classList.toggle('active',s===id));if(id==='memory')startMemory();window.scrollTo(0,0)}
+const screens=['home','color','letters','numbers','memory','puzzle','music'];
+function openGame(id){if(id!=='music')stopMusic();screens.forEach(s=>document.getElementById(s).classList.toggle('active',s===id));if(id==='memory')startMemory();if(id==='puzzle')startPuzzle(4);window.scrollTo(0,0)}
 function goHome(){openGame('home')}
 const colors=['#ff5f7e','#ff9f43','#ffd84d','#75cf83','#48b9e8','#9270df','#ed83c5','#8b6b52','#ffffff'];
 let chosen=colors[0];
@@ -75,5 +104,15 @@ letters.forEach(l=>{let b=document.createElement('button');b.className='letter';
 let n=1;function renderNumber(){document.getElementById('number').textContent=n;document.getElementById('objects').textContent='⭐'.repeat(n);document.getElementById('countMsg').textContent=n===10?'Parabéns! Você chegou ao 10!':'Você contou '+n+' estrela'+(n>1?'s':'')+'!'}function changeNumber(d){n=Math.max(1,Math.min(10,n+d));renderNumber()}
 let first=null,lock=false,matched=0;function startMemory(){const vals=['🐻','🐸','🦋','🐱','🐻','🐸','🦋','🐱'].sort(()=>Math.random()-.5);first=null;lock=false;matched=0;const g=document.getElementById('memoryGrid');g.innerHTML='';vals.forEach((v,i)=>{let b=document.createElement('button');b.className='mem';b.textContent='❔';b.dataset.value=v;b.dataset.index=i;b.onclick=()=>flip(b);g.appendChild(b)});document.getElementById('memoryMsg').textContent='Encontre os 4 pares!'}
 function flip(b){if(lock||b.textContent!=='❔')return;b.textContent=b.dataset.value;if(!first){first=b;return}if(first.dataset.value===b.dataset.value){first.disabled=true;b.disabled=true;first=null;matched++;if(matched===4)document.getElementById('memoryMsg').textContent='🎉 Parabéns! Você encontrou todos os pares!'}else{lock=true;let prev=first;first=null;setTimeout(()=>{prev.textContent='❔';b.textContent='❔';lock=false},750)}}
+
+// Quebra-cabeça: funciona por toque (mais simples no celular) e por arrastar.
+const puzzleSets={2:['🐶','🦴'],4:['🐱','🐾','🐟','🧶'],6:['🦁','🌳','☀️','🦋','🌼','🐝']};
+let puzzleCount=4,puzzleSelected=null,puzzlePlaced=new Set();
+function startPuzzle(count){puzzleCount=count;puzzleSelected=null;puzzlePlaced=new Set();const vals=puzzleSets[count];const board=document.getElementById('puzzleBoard'),pieces=document.getElementById('puzzlePieces');board.innerHTML='';pieces.innerHTML='';vals.forEach((v,i)=>{const slot=document.createElement('button');slot.className='puzzle-slot';slot.textContent='⬜';slot.dataset.index=i;slot.setAttribute('aria-label','Lugar da peça '+(i+1));slot.onclick=()=>placePuzzle(i);slot.ondragover=e=>e.preventDefault();slot.ondrop=e=>{e.preventDefault();placePuzzle(i)};board.appendChild(slot)});vals.map((v,i)=>({v,i})).sort(()=>Math.random()-.5).forEach(({v,i})=>{const b=document.createElement('button');b.className='piece';b.textContent=v;b.draggable=true;b.dataset.index=i;b.setAttribute('aria-label','Peça '+v);b.onclick=()=>{document.querySelectorAll('.piece').forEach(x=>x.classList.remove('selected'));puzzleSelected=i;b.classList.add('selected');document.getElementById('puzzleMsg').textContent='Agora toque no espaço onde esta peça deve ficar.'};b.ondragstart=e=>{puzzleSelected=i;e.dataTransfer.setData('text/plain',String(i))};pieces.appendChild(b)});document.getElementById('puzzleHint').textContent='Nível '+(count===2?'fácil':count===4?'médio':'desafio')+': coloque as peças nos espaços correspondentes.';document.getElementById('puzzleMsg').textContent='Toque em uma peça e depois no espaço certo!'}
+function placePuzzle(slotIndex){if(puzzleSelected===null||puzzlePlaced.has(slotIndex))return;const vals=puzzleSets[puzzleCount];if(puzzleSelected!==slotIndex){document.getElementById('puzzleMsg').textContent='Quase! Tente outro espaço. 💜';return}const slot=document.querySelector('.puzzle-slot[data-index="'+slotIndex+'"]');const piece=document.querySelector('.piece[data-index="'+puzzleSelected+'"]');slot.textContent=vals[slotIndex];slot.classList.add('done');piece.disabled=true;piece.style.visibility='hidden';puzzlePlaced.add(slotIndex);puzzleSelected=null;if(puzzlePlaced.size===puzzleCount){document.getElementById('puzzleMsg').textContent='🎉 Parabéns! Você completou o quebra-cabeça!';say('Parabéns! Você conseguiu!')}else{document.getElementById('puzzleMsg').textContent='Muito bem! Continue montando!'}}
+// Voz sintetizada e pequenos tons gerados no aparelho; não usa músicas comerciais.
+let audioCtx=null;function stopMusic(){if('speechSynthesis'in window)speechSynthesis.cancel();if(audioCtx){try{audioCtx.close()}catch(e){}audioCtx=null}const status=document.getElementById('musicStatus');if(status)status.textContent='Som parado. Escolha outra atividade quando quiser.'}
+function say(text){if(!('speechSynthesis'in window))return;const u=new SpeechSynthesisUtterance(text);u.lang='pt-BR';u.rate=.82;u.pitch=1.35;u.volume=1;speechSynthesis.speak(u)}
+function sing(kind){stopMusic();const status=document.getElementById('musicStatus');const songs={alphabet:['Vamos cantar o alfabeto!','A, B, C, D, E, F, G.','H, I, J, K, L, M, N, O, P.','Q, R, S, T, U, V.','W, X, Y e Z!','Muito bem! Você aprendeu!'],numbers:['Um, dois, três, vamos contar!','Quatro, cinco, seis, sem parar!','Sete, oito, nove e dez!','Conte comigo outra vez!'],animals:['A vaquinha faz muuu!','O cachorro faz au au!','O gatinho faz miau!','O pintinho faz piu piu!','Que sons divertidos!'],colors:['Vermelho é a cor do coração!','Azul é a cor do céu!','Amarelo brilha como o sol!','Círculo, quadrado e triângulo!','Aprender é muito legal!'],hello:['Olá, olá, que bom te encontrar!','Vamos brincar e também estudar!','Bata palmas, uma, duas, três!','Que alegria aprender de uma vez!']};const lines=songs[kind];status.textContent='🎶 Tocando: '+({alphabet:'Música do alfabeto',numbers:'Música dos números',animals:'Sons dos animais',colors:'Cores e formas',hello:'Canção do olá'}[kind]);if(!('speechSynthesis'in window)){status.textContent='Este navegador não oferece voz. Tente abrir no Chrome.';return}let i=0;function next(){if(i>=lines.length){status.textContent='👏 Muito bem! Escolha outra música.';return}const u=new SpeechSynthesisUtterance(lines[i++]);u.lang='pt-BR';u.rate=.82;u.pitch=1.4;u.onend=next;u.onerror=()=>{status.textContent='Não foi possível reproduzir a voz neste aparelho.'};speechSynthesis.speak(u)}next()}
 </script>
 </body></html>
